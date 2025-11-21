@@ -30,6 +30,16 @@ func main() {
 	userName := parts[0]
 	domain := parts[1]
 
+	if userName == "" || domain == "" {
+		fmt.Println("Invalid email: username or domain is missing")
+		return
+	}
+
+	if strings.Contains(userName, "..") {
+		fmt.Println("Invalid email: consecutive dots in username '..'")
+		return
+	}
+
 	if strings.HasPrefix(userName, ".") ||
 		strings.HasPrefix(userName, "-") ||
 		strings.HasSuffix(userName, ".") ||
